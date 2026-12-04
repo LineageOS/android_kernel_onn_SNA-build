@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0
 
-load("//build/kernel/kleaf:kernel.bzl", "kernel_build_config")
+load("//build/kernel/kleaf:kernel.bzl", "kernel_build_config", "kernel_module")
 load("//vendor/amlogic/kernel:kernel_platform.bzl", "amlogic_kernel_platform")
 load("//vendor/amlogic/gpu-modules/bifrost:defs.bzl", "mali_bifrost_module")
 load("//vendor/amlogic/media-modules:defs.bzl", "media_modules_module")
@@ -17,6 +17,14 @@ media_modules_module(name = "media", kernel_build = ":SNA")
 
 rtl8852bs_module(name = "wlan_rtl8852bs", kernel_build = ":SNA")
 
+kernel_module(
+    name = "leds_sk9822",
+    srcs = ["//vendor/onn/SNA-build/leds-sk9822:leds_sk9822_srcs"],
+    makefile = ["//vendor/onn/SNA-build/leds-sk9822:Makefile"],
+    outs = ["leds-sk9822.ko"],
+    kernel_build = ":SNA",
+)
+
 amlogic_kernel_platform(
     name = "SNA",
     dtb_outs = [
@@ -30,6 +38,7 @@ amlogic_kernel_platform(
     kmi_symbol_list = "//vendor/amlogic/kernel:android/abi_gki_aarch64_amlogic",
     kernel_modules = [
         ":gpu_bifrost",
+        ":leds_sk9822",
         ":media",
         ":wlan_rtl8852bs",
     ],

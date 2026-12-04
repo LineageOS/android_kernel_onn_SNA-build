@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: GPL-2.0
+
+package(
+    default_visibility = ["//visibility:public"],
+)
+
+exports_files(["Makefile"])
+
+filegroup(
+    name = "leds_sk9822_srcs",
+    srcs = [
+        "Kbuild",
+        "leds-sk9822.c",
+    ],
+)
