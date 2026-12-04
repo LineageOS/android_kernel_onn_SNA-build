@@ -4,7 +4,7 @@ load("//build/kernel/kleaf:kernel.bzl", "kernel_build_config")
 load("//vendor/amlogic/kernel:kernel_platform.bzl", "amlogic_kernel_platform")
 load("//vendor/amlogic/gpu-modules/bifrost:defs.bzl", "mali_bifrost_module")
 load("//vendor/amlogic/media-modules:defs.bzl", "media_modules_module")
-load("//vendor/amlogic/qca6174-driver:defs.bzl", "qca6174_sdio_module")
+load("//vendor/amlogic/realtek-drivers/8852bs:defs.bzl", "rtl8852bs_module")
 load(":modules.bzl", "COMMON_DRIVERS_MODULES", "GKI_MODULES_REMOVE", "TARGET_MODULES", "MODULES_OUT_REMOVE", "SYSTEM_DLKM_MODULES")
 
 package(
@@ -15,7 +15,7 @@ mali_bifrost_module(name = "gpu_bifrost", kernel_build = ":SNA")
 
 media_modules_module(name = "media", kernel_build = ":SNA")
 
-qca6174_sdio_module(name = "wlan_qca6174", kernel_build = ":SNA")
+rtl8852bs_module(name = "wlan_rtl8852bs", kernel_build = ":SNA")
 
 amlogic_kernel_platform(
     name = "SNA",
@@ -31,7 +31,7 @@ amlogic_kernel_platform(
     kernel_modules = [
         ":gpu_bifrost",
         ":media",
-        ":wlan_qca6174",
+        ":wlan_rtl8852bs",
     ],
 )
 
