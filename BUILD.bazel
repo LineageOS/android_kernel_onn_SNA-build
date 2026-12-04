@@ -11,22 +11,22 @@ package(
     default_visibility = ["//visibility:public"],
 )
 
-mali_bifrost_module(name = "gpu_bifrost", kernel_build = ":ohm")
+mali_bifrost_module(name = "gpu_bifrost", kernel_build = ":SNA")
 
-media_modules_module(name = "media", kernel_build = ":ohm")
+media_modules_module(name = "media", kernel_build = ":SNA")
 
-qca6174_sdio_module(name = "wlan_qca6174", kernel_build = ":ohm")
+qca6174_sdio_module(name = "wlan_qca6174", kernel_build = ":SNA")
 
 amlogic_kernel_platform(
-    name = "ohm",
+    name = "SNA",
     dtb_outs = [
-        "sc2_s905x4_ah212_drm.dtb",
+        "sc2_s905x4_sna.dtb",
         "android_overlay_dt.dtbo",
     ],
     module_outs = [m for m in TARGET_MODULES + COMMON_DRIVERS_MODULES + SYSTEM_DLKM_MODULES if m not in MODULES_OUT_REMOVE],
     gki_modules_remove = GKI_MODULES_REMOVE + SYSTEM_DLKM_MODULES,
     system_dlkm_modules_load = ["kernel/" + m for m in SYSTEM_DLKM_MODULES] + [""],
-    build_config = ":ohm_build_config",
+    build_config = ":SNA_build_config",
     kmi_symbol_list = "//vendor/amlogic/kernel:android/abi_gki_aarch64_amlogic",
     kernel_modules = [
         ":gpu_bifrost",
@@ -36,11 +36,11 @@ amlogic_kernel_platform(
 )
 
 kernel_build_config(
-    name = "ohm_build_config",
+    name = "SNA_build_config",
     srcs = [
         # do not sort
         "//vendor/amlogic/kernel:set_kernel_dir_build_config",
         "//vendor/amlogic/kernel:build.config.gki.aarch64",
-        "build.config.ohm",
+        "build.config.SNA",
     ],
 )
